@@ -23,6 +23,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.pokedex.gui.detalle.DetalleScreen
 
 @Composable
 fun NavGraph() {
@@ -48,13 +49,13 @@ fun NavGraph() {
 
         composable(
             route = "detalle/{pokemonId}",
-            arguments = listOf(navArgument("pokemonId") { type = NavType.StringType })
+            arguments = listOf(navArgument("pokemonId") {
+                type = NavType.StringType
+                defaultValue = "252"
+            })
         ) { backStackEntry ->
             val pokemonId = backStackEntry.arguments?.getString("pokemonId") ?: "252"
-            // TODO (Integrante B): Reemplazar por DetalleScreen(pokemonId, onBack = { navController.popBackStack() })
-            Button(onClick = { navController.popBackStack() }) {
-                Text("Detalle de Pokémon #$pokemonId - Regresar")
-            }
+            DetalleScreen(pokemonId, onBack = { navController.popBackStack() })
         }
 
         composable("acerca_de") {

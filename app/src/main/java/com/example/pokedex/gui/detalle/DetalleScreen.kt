@@ -80,7 +80,7 @@ fun DetalleScreen(
             TopAppBar(
                 title = {
                     val titulo = if (estado is EstadoGui.Exito) {
-                        "#${estado.datos.id} ${estado.datos.nombre}"
+                        "#${estado.datos.id} ${estado.datos.nombre}" // offset 251
                     } else {
                         "Detalle del Pokémon"
                     }
@@ -171,7 +171,7 @@ private fun ContenidoDetallePokemon(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // 1. Sección de Imagen y botón Ver variantes
+        // Sección de Imagen y botón Ver variantes
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(
                 modifier = Modifier
@@ -205,7 +205,7 @@ private fun ContenidoDetallePokemon(
             }
         }
 
-        // 2. Sección de Datos generales
+        // Sección de Datos generales
         SeccionCard(titulo = "Datos generales") {
             FilaDato("Nombre", pokemon.nombre)
             FilaDato("Número de Pokédex", "#${pokemon.id}")
@@ -231,10 +231,10 @@ private fun ContenidoDetallePokemon(
             }
         }
 
-        // 3. Sección de Efectividad por tipo
+        // Sección de Efectividad por tipo
         SeccionEfectividad(efectividad = pokemon.efectividad)
 
-        // 4. Sección de Estadísticas base
+        // Sección de Estadísticas base
         SeccionEstadisticas(estadisticas = pokemon.estadisticas)
     }
 }
