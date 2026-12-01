@@ -24,6 +24,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.pokedex.gui.detalle.DetalleScreen
+import com.example.pokedex.gui.acerca.AcercaDeScreen
 
 @Composable
 fun NavGraph() {
@@ -59,8 +60,7 @@ fun NavGraph() {
         }
 
         composable("acerca_de") {
-            // TODO (Integrante A): Reemplazar por AcercaDeScreen
-            Text("Acerca de (Placeholder)")
+            AcercaDeScreen(onBack = { navController.popBackStack() })
         }
     }
 }
