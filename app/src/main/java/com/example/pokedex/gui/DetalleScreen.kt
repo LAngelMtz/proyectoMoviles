@@ -1,9 +1,4 @@
-/**
- * Muestra la ficha que carga el ViewModel. La cabecera blanca contiene la imagen
- * y su selector de variantes. Las secciones del panel rojo comparten el mismo
- * desplazamiento para que también quepan en pantallas pequeñas.
- */
-package com.example.pokedex.gui.detalle
+package com.example.pokedex.gui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.lazy.LazyColumn
@@ -44,7 +39,6 @@ import com.example.pokedex.datos.modelo.PokemonSpritesDto
 import com.example.pokedex.datos.repositorio.EfectividadTipos
 import com.example.pokedex.datos.repositorio.EstadisticaUi
 import com.example.pokedex.datos.repositorio.PokemonDetalleCompleto
-import com.example.pokedex.gui.compartido.EstadoGui
 
 @Composable
 fun DetalleScreen(

@@ -1,11 +1,4 @@
-/**
- * Conecta Inicio, Catálogo, Detalle y Acerca de. Al elegir una fila, pasa su ID
- * al detalle. Volver recupera la pantalla anterior de la pila de navegación.
- */
-package com.example.pokedex.gui.navegacion
-
-import com.example.pokedex.gui.inicio.InicioScreen
-import com.example.pokedex.gui.catalogo.CatalogoScreen
+package com.example.pokedex.gui
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -13,9 +6,6 @@ import androidx.navigation.compose.composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.navArgument
-import com.example.pokedex.gui.detalle.DetalleScreen
-import com.example.pokedex.gui.acerca.AcercaDeScreen
-
 object Rutas {
     const val Inicio = "inicio"
     const val Catalogo = "catalogo"

@@ -1,7 +1,4 @@
-/**
- * MainActivity abre la Pokédex. AppPrincipal comparte un NavController entre
- * las dos barras y el grafo. La ruta actual indica el título y la pestaña activa.
- */
+
 package com.example.pokedex
 
 import android.os.Bundle
@@ -17,10 +14,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.pokedex.gui.navegacion.BarraApp
-import com.example.pokedex.gui.navegacion.BottomBar
-import com.example.pokedex.gui.navegacion.NavGraph
-import com.example.pokedex.gui.navegacion.Rutas
+import com.example.pokedex.gui.BarraApp
+import com.example.pokedex.gui.BottomBar
+import com.example.pokedex.gui.NavGraph
+import com.example.pokedex.gui.Rutas
 import com.example.pokedex.ui.theme.PokedexTheme
 
 class MainActivity : ComponentActivity() {

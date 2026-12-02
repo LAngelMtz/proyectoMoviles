@@ -1,8 +1,4 @@
-/**
- * Presenta los créditos, el propósito y la versión de la Pokédex.
- * El acceso y el regreso se controlan desde las barras de AppPrincipal.
- */
-package com.example.pokedex.gui.acerca
+package com.example.pokedex.gui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -34,7 +30,7 @@ fun AcercaDeScreen() {
     ) {
         // Nombre, versión y propósito de la aplicación
         SeccionAcercaCard(titulo = "Sobre la aplicación") {
-            FilaInfo("Nombre", "Pokédex Hoenn (GEN III)") // Ajusta si acuerdan otro nombre
+            FilaInfo("Nombre", "Pokédex Hoenn - GEN 3")
             FilaInfo("Versión", "1.0")
             Spacer(modifier = Modifier.height(8.dp))
             Text(
@@ -52,7 +48,6 @@ fun AcercaDeScreen() {
             )
         }
 
-        // Creadores, asignatura y grupo
         SeccionAcercaCard(titulo = "Equipo y asignatura") {
             FilaInfo("Creadores", "Luis Angel Martinez Cervantes\n" +
                     "Yael Alfonso Limon Orozco")
@@ -60,8 +55,6 @@ fun AcercaDeScreen() {
             FilaInfo("Grupo", "283")
             FilaInfo("Institución", "UABC — Facultad de Ingeniería")
         }
-
-        // Créditos de los datos e imágenes
         SeccionAcercaCard(titulo = "Créditos de datos e imágenes") {
             Text(
                 text = "Datos, imagenes e información general",

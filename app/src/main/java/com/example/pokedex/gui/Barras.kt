@@ -1,9 +1,4 @@
-/**
- * BarraApp muestra el título, la flecha de regreso y el acceso a los créditos.
- * BottomBar permite volver a Inicio o al Catálogo. Los botones avisan a
- * AppPrincipal, que se encarga de cambiar la pila de navegación.
- */
-package com.example.pokedex.gui.navegacion
+package com.example.pokedex.gui
 
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable

@@ -1,10 +1,4 @@
-/**
- * Dibuja la Pokédex y coloca el título y los botones sobre su pantalla gris.
- * Las medidas del recuadro son proporciones de la imagen para que los controles
- * sigan en su sitio cuando cambia el tamaño del teléfono.
- */
-package com.example.pokedex.gui.inicio
-
+package com.example.pokedex.gui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
@@ -47,7 +41,7 @@ fun InicioScreen(onExplorar: () -> Unit, onAcerca: () -> Unit) {
                     verticalArrangement = Arrangement.Bottom
                 ) {
                     Text(
-                        text = "!POkedex!",
+                        text = "Pokedex!",
                         style = MaterialTheme.typography.headlineMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -56,7 +50,7 @@ fun InicioScreen(onExplorar: () -> Unit, onAcerca: () -> Unit) {
                     Button(onClick = onExplorar, modifier = tamanoBoton, colors = botones) {
                         Text("Explorar", style = MaterialTheme.typography.titleMedium)
                     }
-                    Spacer(Modifier.height(4.dp))
+                    Spacer(Modifier.height(6.dp))
                     Button(onClick = onAcerca, modifier = tamanoBoton, colors = botones) {
                         Text("Acerca de", style = MaterialTheme.typography.titleMedium)
                     }

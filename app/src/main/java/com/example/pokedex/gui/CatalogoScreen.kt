@@ -1,8 +1,4 @@
-/**
- * Muestra la búsqueda y el resultado de la consulta en una sola lista.
- * Cada fila envía su número de Pokédex al grafo cuando el usuario la toca.
- */
-package com.example.pokedex.gui.catalogo
+package com.example.pokedex.gui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -13,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.pokedex.gui.compartido.EstadoGui
 
 @Composable
 fun CatalogoScreen(

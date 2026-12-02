@@ -1,8 +1,4 @@
-/**
- * Carga el catálogo al entrar y conserva la lista completa y la búsqueda
- * mientras la pantalla está en la pila. La función filtrarPorNombre busca coincidencias en memoria.
- */
-package com.example.pokedex.gui.catalogo
+package com.example.pokedex.gui
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -11,7 +7,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.pokedex.datos.modelo.PokemonItemDto
 import com.example.pokedex.datos.repositorio.CatalogoRepositorio
-import com.example.pokedex.gui.compartido.EstadoGui
 import kotlinx.coroutines.launch
 import kotlinx.serialization.SerializationException
 import retrofit2.HttpException

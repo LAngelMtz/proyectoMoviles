@@ -1,7 +1,3 @@
-/**
- * Pide los nombres y las URL de los 135 Pokémon de tercera generación.
- * Saltar los primeros 251 registros permite empezar en Treecko (#252).
- */
 package com.example.pokedex.datos.repositorio
 
 import com.example.pokedex.datos.modelo.PokemonItemDto

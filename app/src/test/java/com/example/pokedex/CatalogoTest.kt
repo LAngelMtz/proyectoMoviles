@@ -5,7 +5,7 @@
 package com.example.pokedex
 
 import com.example.pokedex.datos.modelo.PokemonItemDto
-import com.example.pokedex.gui.catalogo.filtrarPorNombre
+import com.example.pokedex.gui.filtrarPorNombre
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
