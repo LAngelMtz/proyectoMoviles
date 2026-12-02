@@ -1,22 +1,11 @@
 /**
- * **Responsable:** [COMPARTIDO - Paso 0]
- *
- * **Propósito:** Centraliza las rutas de Navigation Compose (`inicio`, `catalogo`, `detalle/{pokemonId}`,
- * `acerca_de`) y enlaza las pantallas de ambos integrantes al final del flujo
- * `ApiService -> Repositorio -> ViewModel -> Pantalla`.
- *
- * **Cómo usarlo (sin conflictos en Git):**
- * - **Integrante A:** Edita únicamente los bloques `composable("inicio")`, `composable("catalogo")`
- *   y `composable("acerca_de")` para reemplazar los placeholders por sus pantallas reales.
- * - **Integrante B:** Edita únicamente el bloque `composable("detalle/{pokemonId}")`. Si cambias
- *   `startDestination` temporalmente a `"detalle/252"` en tu rama para pruebas, regrésalo a `"inicio"`
- *   antes de hacer merge.
- * - No cambies los nombres de las rutas ni del parámetro `pokemonId` sin coordinarlo antes.
+ * Conecta Inicio, Catálogo, Detalle y Acerca de. Al elegir una fila, pasa su ID
+ * al detalle. Volver recupera la pantalla anterior de la pila de navegación.
  */
 package com.example.pokedex.gui.navegacion
 
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
+import com.example.pokedex.gui.inicio.InicioScreen
+import com.example.pokedex.gui.catalogo.CatalogoScreen
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -32,20 +21,20 @@ fun NavGraph() {
 
     NavHost(
         navController = navController,
-        startDestination = "inicio" // Integrante B puede cambiar esto temporalmente a "detalle/252" en su rama
+        startDestination = "inicio"
     ) {
         composable("inicio") {
-            // TODO (Integrante A): Reemplazar por InicioScreen
-            Button(onClick = { navController.navigate("catalogo") }) {
-                Text("Explorar Pokédex (Placeholder)")
-            }
+            InicioScreen(
+                onExplorar = { navController.navigate("catalogo") },
+                onAcercaDe = { navController.navigate("acerca_de") }
+            )
         }
 
         composable("catalogo") {
-            // TODO (Integrante A): Reemplazar por CatalogoScreen
-            Button(onClick = { navController.navigate("detalle/252") }) {
-                Text("Abrir Treecko #252 (Placeholder)")
-            }
+            CatalogoScreen(
+                onVolver = { navController.popBackStack() },
+                onSeleccionar = { id -> navController.navigate("detalle/$id") }
+            )
         }
 
         composable(
