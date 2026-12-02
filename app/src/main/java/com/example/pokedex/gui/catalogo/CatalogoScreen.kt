@@ -20,6 +20,9 @@ fun CatalogoScreen(
     onSeleccionar: (Int) -> Unit,
     modelo: CatalogoViewModel = viewModel()
 ) {
+    val estado = modelo.estado
+    if (estado == EstadoGui.Cargando) return
+
     LazyColumn(
         modifier = Modifier.fillMaxSize().imePadding(),
         contentPadding = PaddingValues(16.dp),
@@ -39,8 +42,8 @@ fun CatalogoScreen(
                 }
             )
         }
-        when (val estado = modelo.estado) {
-            EstadoGui.Cargando -> item { CircularProgressIndicator() }
+        when (estado) {
+            EstadoGui.Cargando -> Unit
             is EstadoGui.Error -> item {
                 Column {
                     Text(estado.mensaje)

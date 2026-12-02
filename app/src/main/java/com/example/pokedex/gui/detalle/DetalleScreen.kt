@@ -22,9 +22,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -65,16 +63,7 @@ fun DetalleScreen(
         modifier = Modifier.fillMaxSize()
     ) {
         when (estado) {
-            is EstadoGui.Cargando -> {
-                Column(
-                    modifier = Modifier.align(Alignment.Center),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    CircularProgressIndicator()
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Text("Cargando ficha del Pokémon...")
-                }
-            }
+            EstadoGui.Cargando -> Unit
 
             is EstadoGui.Error -> {
                 Column(
@@ -233,24 +222,7 @@ private fun SeccionEstadisticas(estadisticas: List<EstadisticaUi>) {
     SeccionCard(titulo = "Estadísticas base") {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             estadisticas.forEach { stat ->
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(text = stat.nombre, style = MaterialTheme.typography.bodyMedium)
-                        Text(
-                            text = stat.valor.toString(),
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(4.dp))
-                    LinearProgressIndicator(
-                        progress = { (stat.valor / 255f).coerceIn(0f, 1f) },
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
+                FilaDato(stat.nombre, stat.valor.toString())
             }
         }
     }
