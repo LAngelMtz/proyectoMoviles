@@ -1,20 +1,12 @@
 /**
- * **Responsable:** [INTEGRANTE B - Detalle y Lógica de combate]
- *
- * **Propósito:** Renderiza la ficha completa y desplazable del Pokémon seleccionado a partir del
- * `pokemonId` recibido desde `NavGraph`; cierra el flujo
- * `ApiService -> Repositorio -> ViewModel -> Pantalla`.
- *
- * **Qué va aquí:**
- * - Composable `DetalleScreen(pokemonId: String, onBack: () -> Unit)` conectado a `DetalleViewModel`
- *   y manejando los tres estados de `EstadoGui` (`Cargando`, `Exito`, `Error` con botón de reintento).
- * - Ficha desplazable (`Column` con `verticalScroll` o `LazyColumn`) con: barra superior y regreso,
- *   visor de imágenes con Coil 3 (`AsyncImage`) y selector de variantes de sprites (normal/shiny/artwork),
- *   tipos, altura y peso ya convertidos (m y kg), barras de estadísticas base y sección de efectividad
- *   por tipo (debilidades, resistencias e inmunidades).
+ * Muestra la ficha que carga el ViewModel. La cabecera blanca contiene la imagen
+ * y su selector de variantes. Las secciones del panel rojo comparten el mismo
+ * desplazamiento para que también quepan en pantallas pequeñas.
  */
 package com.example.pokedex.gui.detalle
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,7 +29,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -53,7 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import coil3.compose.AsyncImage
+import coil3.compose.SubcomposeAsyncImage
 import com.example.pokedex.datos.modelo.PokemonSpritesDto
 import com.example.pokedex.datos.repositorio.EfectividadTipos
 import com.example.pokedex.datos.repositorio.EstadisticaUi
@@ -79,12 +70,7 @@ fun DetalleScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    val titulo = if (estado is EstadoGui.Exito) {
-                        "#${estado.datos.id} ${estado.datos.nombre}" // offset 251
-                    } else {
-                        "Detalle del Pokémon"
-                    }
-                    Text(text = titulo)
+                    Text("Detalle del Pokémon")
                 },
                 navigationIcon = {
                     TextButton(onClick = onBack) {
@@ -164,78 +150,37 @@ private fun ContenidoDetallePokemon(
 ) {
     val urlImagen = obtenerUrlPorVariante(pokemon.sprites, varianteActual)
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.primary)
     ) {
-        // Sección de Imagen y botón Ver variantes
-        Card(modifier = Modifier.fillMaxWidth()) {
+        item {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                if (!urlImagen.isNullOrBlank()) {
-                    AsyncImage(
-                        model = urlImagen,
-                        contentDescription = "Imagen de ${pokemon.nombre} (${varianteActual.etiqueta})",
-                        modifier = Modifier.size(160.dp)
-                    )
-                } else {
-                    Box(
-                        modifier = Modifier.size(160.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("Imagen no disponible")
-                    }
-                }
-
-                Text(
-                    text = "Variante: ${varianteActual.etiqueta}",
-                    style = MaterialTheme.typography.labelMedium
+                Text("#${pokemon.id} ${pokemon.nombre}", style = MaterialTheme.typography.headlineMedium)
+                SubcomposeAsyncImage(
+                    model = urlImagen,
+                    contentDescription = "Imagen de ${pokemon.nombre} (${varianteActual.etiqueta})",
+                    modifier = Modifier.size(144.dp),
+                    error = { Box(contentAlignment = Alignment.Center) { Text("Imagen no disponible") } }
                 )
-                Spacer(modifier = Modifier.height(8.dp))
-                OutlinedButton(onClick = onAbrirVariantes) {
-                    Text("Ver variantes")
-                }
+                Text("Variante: ${varianteActual.etiqueta}")
+                OutlinedButton(onClick = onAbrirVariantes) { Text("Ver variantes") }
             }
         }
-
-        // Sección de Datos generales
-        SeccionCard(titulo = "Datos generales") {
-            FilaDato("Nombre", pokemon.nombre)
-            FilaDato("Número de Pokédex", "#${pokemon.id}")
-            FilaDato("Altura", "${pokemon.alturaMetros} m")
-            FilaDato("Peso", "${pokemon.pesoKilogramos} kg")
-
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "Tipos",
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold
-            )
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.padding(top = 4.dp)
-            ) {
-                pokemon.tipos.forEach { tipo ->
-                    SuggestionChip(
-                        onClick = {},
-                        label = { Text(tipo) }
-                    )
-                }
+        item {
+            SeccionCard("Datos generales") {
+                FilaDato("Nombre", pokemon.nombre)
+                FilaDato("Número de Pokédex", "#${pokemon.id}")
+                FilaDato("Altura", "${pokemon.alturaMetros} m")
+                FilaDato("Peso", "${pokemon.pesoKilogramos} kg")
             }
         }
-
-        // Sección de Efectividad por tipo
-        SeccionEfectividad(efectividad = pokemon.efectividad)
-
-        // Sección de Estadísticas base
-        SeccionEstadisticas(estadisticas = pokemon.estadisticas)
+        item { SeccionCard("Tipos") { Text(pokemon.tipos.joinToString(", ")) } }
+        item { SeccionEfectividad(pokemon.efectividad) }
+        item { SeccionEstadisticas(pokemon.estadisticas) }
     }
 }
 
@@ -244,7 +189,7 @@ private fun SeccionCard(
     titulo: String,
     contenido: @Composable () -> Unit
 ) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Card(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -269,9 +214,10 @@ private fun FilaDato(etiqueta: String, valor: String) {
             .padding(vertical = 4.dp),
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(text = etiqueta, style = MaterialTheme.typography.bodyMedium)
+        Text(text = etiqueta, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
         Text(
             text = valor,
+            modifier = Modifier.weight(1f),
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.SemiBold
         )
@@ -343,7 +289,7 @@ private fun DialogoVariantes(
         onDismissRequest = onDismiss,
         title = { Text("Seleccionar variante") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 VarianteImagen.entries.forEach { variante ->
                     val disponible = !obtenerUrlPorVariante(sprites, variante).isNullOrBlank()
                     val esActual = variante == varianteActual
@@ -380,4 +326,3 @@ private fun obtenerUrlPorVariante(
     VarianteImagen.SHINY -> sprites.shiny
     VarianteImagen.HEMBRA_SHINY -> sprites.hembraShiny
 }
-
