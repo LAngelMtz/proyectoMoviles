@@ -56,7 +56,7 @@ fun CatalogoScreen(
                     }
                 }
                 is EstadoGui.Exito -> {
-                    val resultados = modelo.filtrar(estado.datos)
+                    val resultados = filtrarPorNombre(estado.datos, modelo.busqueda)
                     if (estado.datos.isEmpty()) {
                         item { Text("El catálogo está vacío.") }
                     } else if (resultados.isEmpty()) {

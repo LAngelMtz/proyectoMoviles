@@ -1,6 +1,6 @@
 /**
  * Carga el catálogo al entrar y conserva la lista completa y la búsqueda
- * mientras la pantalla está en la pila. Filtra los 135 nombres en memoria.
+ * mientras la pantalla está en la pila. La función filtrarPorNombre busca coincidencias en memoria.
  */
 package com.example.pokedex.gui.catalogo
 
@@ -46,8 +46,8 @@ class CatalogoViewModel : ViewModel() {
     fun cambiarBusqueda(texto: String) {
         busqueda = texto
     }
+}
 
-    fun filtrar(lista: List<PokemonItemDto>): List<PokemonItemDto> {
-        return lista.filter { it.name.contains(busqueda.trim(), ignoreCase = true) }
-    }
+internal fun filtrarPorNombre(lista: List<PokemonItemDto>, busqueda: String): List<PokemonItemDto> {
+    return lista.filter { it.name.contains(busqueda.trim(), ignoreCase = true) }
 }
