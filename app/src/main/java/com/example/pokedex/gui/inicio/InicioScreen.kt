@@ -1,5 +1,5 @@
 /**
- * Dibuja la Pokédex y coloca los botones sobre su pantalla gris.
+ * Dibuja la Pokédex y coloca el título y los botones sobre su pantalla gris.
  * Las medidas del recuadro son proporciones de la imagen para que los controles
  * sigan en su sitio cuando cambia el tamaño del teléfono.
  */
@@ -44,10 +44,23 @@ fun InicioScreen(onExplorar: () -> Unit, onAcerca: () -> Unit) {
                         .size(ancho * 0.70f, alto * 0.33f)
                         .verticalScroll(rememberScrollState()),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.SpaceEvenly
+                    verticalArrangement = Arrangement.Bottom
                 ) {
-                    Button(onClick = onExplorar, colors = botones) { Text("Explorar") }
-                    Button(onClick = onAcerca, colors = botones) { Text("Acerca de") }
+                    Text(
+                        text = "!POkedex!",
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    val tamanoBoton = Modifier.fillMaxWidth(0.72f).heightIn(min = 50.dp)
+                    Button(onClick = onExplorar, modifier = tamanoBoton, colors = botones) {
+                        Text("Explorar", style = MaterialTheme.typography.titleMedium)
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    Button(onClick = onAcerca, modifier = tamanoBoton, colors = botones) {
+                        Text("Acerca de", style = MaterialTheme.typography.titleMedium)
+                    }
+                    Spacer(Modifier.height(12.dp))
                 }
             }
         }
