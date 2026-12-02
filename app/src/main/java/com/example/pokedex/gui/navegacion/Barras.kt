@@ -20,7 +20,11 @@ fun BarraApp(
 ) {
     CenterAlignedTopAppBar(
         title = { Text(titulo) },
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.primary,
+            titleContentColor = MaterialTheme.colorScheme.onPrimary,
+            navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
+        ),
         navigationIcon = {
             if (mostrarVolver) {
                 IconButton(onClick = onVolver) {
@@ -29,7 +33,7 @@ fun BarraApp(
             }
         },
         actions = {
-            TextButton(onClick = onAcerca) { Text("Acerca de") }
+            TextButton(onClick = onAcerca) { Text("Acerca de", color = MaterialTheme.colorScheme.onPrimary) }
         }
     )
 }
@@ -41,10 +45,11 @@ fun BottomBar(
     onIrAInicio: () -> Unit
 ) {
     val colores = NavigationBarItemDefaults.colors(
-        indicatorColor = MaterialTheme.colorScheme.primary,
-        selectedIconColor = MaterialTheme.colorScheme.onPrimary
+        indicatorColor = MaterialTheme.colorScheme.onPrimary,
+        selectedIconColor = MaterialTheme.colorScheme.primary,
+        unselectedIconColor = MaterialTheme.colorScheme.onPrimary
     )
-    NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+    NavigationBar(containerColor = MaterialTheme.colorScheme.primary) {
         NavigationBarItem(
             colors = colores,
             selected = ruta == Rutas.Inicio,

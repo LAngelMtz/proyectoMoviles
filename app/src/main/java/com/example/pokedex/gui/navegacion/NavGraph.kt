@@ -32,7 +32,8 @@ fun NavGraph(navController: NavHostController, modifier: Modifier = Modifier) {
     ) {
         composable(Rutas.Inicio) {
             InicioScreen(
-                onExplorar = { navController.navigate(Rutas.Catalogo) { launchSingleTop = true } }
+                onExplorar = { navController.navigate(Rutas.Catalogo) { launchSingleTop = true } },
+                onAcerca = { navController.navigate(Rutas.Acerca) { launchSingleTop = true } }
             )
         }
 

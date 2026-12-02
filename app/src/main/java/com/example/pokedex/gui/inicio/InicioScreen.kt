@@ -1,8 +1,11 @@
 /**
- * Presenta la Pokédex de Hoenn. El botón Explorar abre el catálogo.
+ * Dibuja la Pokédex y coloca el título y los botones sobre su pantalla gris.
+ * Las medidas del recuadro son proporciones de la imagen para que los controles
+ * sigan en su sitio cuando cambia el tamaño del teléfono.
  */
 package com.example.pokedex.gui.inicio
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -10,19 +13,45 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.example.pokedex.R
 
 @Composable
-fun InicioScreen(onExplorar: () -> Unit) {
-    Column(
-        modifier = Modifier.fillMaxSize()
-            .verticalScroll(rememberScrollState()).padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)
-    ) {
-        Text("Pokédex Hoenn", style = MaterialTheme.typography.headlineLarge,
-            color = MaterialTheme.colorScheme.primary)
-        Text("Explora los 135 Pokémon de tercera generación, de Treecko a Deoxys. Toca un Pokémon para conocer sus tipos y estadísticas.")
-        Button(onClick = onExplorar) { Text("Explorar Pokédex") }
+fun InicioScreen(onExplorar: () -> Unit, onAcerca: () -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        val proporcion = 433f / 767f
+        val ancho = (maxHeight * proporcion).coerceAtLeast(300.dp).coerceAtMost(maxWidth)
+        val alto = ancho / proporcion
+        val botones = ButtonDefaults.buttonColors(
+            containerColor = Color(0xFF66BB78),
+            contentColor = Color(0xFF102717)
+        )
 
+        Column(Modifier.verticalScroll(rememberScrollState())) {
+            Box(Modifier.size(ancho, alto)) {
+                Image(
+                    painter = painterResource(R.drawable.inicio),
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Fit
+                )
+                Column(
+                    modifier = Modifier.offset(x = ancho * 0.10f, y = alto * 0.23f)
+                        .size(ancho * 0.70f, alto * 0.33f)
+                        .verticalScroll(rememberScrollState()),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    Text("¡POKÉDEX!", style = MaterialTheme.typography.headlineMedium,
+                        color = MaterialTheme.colorScheme.primary)
+                    Text("Explora Hoenn", style = MaterialTheme.typography.bodySmall)
+                    Button(onClick = onExplorar, colors = botones) { Text("Explorar") }
+                    Button(onClick = onAcerca, colors = botones) { Text("Acerca de") }
+                }
+            }
+        }
     }
 }
