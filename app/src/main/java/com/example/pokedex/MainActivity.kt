@@ -46,35 +46,41 @@ fun AppPrincipal() {
         Rutas.Acerca -> "Acerca de"
         else -> "Pokédex"
     }
+    val mostrarBarras = ruta != null && ruta != Rutas.Inicio
     val mostrarVolver = navController.previousBackStackEntry != null
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         topBar = {
-            BarraApp(
-                titulo = titulo,
-                mostrarVolver = mostrarVolver,
-                onVolver = { navController.popBackStack() },
-                onAcerca = {
-                    navController.navigate(Rutas.Acerca) { launchSingleTop = true }
-                }
-            )
+            if (mostrarBarras) {
+                BarraApp(
+                    titulo = titulo,
+                    mostrarVolver = mostrarVolver,
+                    onVolver = { navController.popBackStack() },
+                    onAcerca = {
+                        navController.navigate(Rutas.Acerca) { launchSingleTop = true }
+                    }
+                )
+            }
         },
         bottomBar = {
-            BottomBar(
-                ruta = ruta,
-                onVolverAlCatalogo = {
-                    if (ruta != Rutas.Catalogo && !navController.popBackStack(Rutas.Catalogo, false)) {
-                        navController.navigate(Rutas.Catalogo) {
-                            popUpTo(Rutas.Inicio)
-                            launchSingleTop = true
+            if (mostrarBarras) {
+                BottomBar(
+                    ruta = ruta,
+                    onVolverAlCatalogo = {
+                        if (ruta != Rutas.Catalogo && !navController.popBackStack(Rutas.Catalogo, false)) {
+                            navController.navigate(Rutas.Catalogo) {
+                                popUpTo(Rutas.Inicio)
+                                launchSingleTop = true
+                            }
                         }
-                    }
-                },
-                onIrAInicio = { navController.popBackStack(Rutas.Inicio, false) }
-            )
+                    },
+                    onIrAInicio = { navController.popBackStack(Rutas.Inicio, false) }
+                )
+            }
         }
     ) { innerPadding ->
-        NavGraph(navController, Modifier.padding(innerPadding).consumeWindowInsets(innerPadding))
+        val espacio = if (mostrarBarras) Modifier.padding(innerPadding).consumeWindowInsets(innerPadding) else Modifier
+        NavGraph(navController, espacio)
     }
 }
