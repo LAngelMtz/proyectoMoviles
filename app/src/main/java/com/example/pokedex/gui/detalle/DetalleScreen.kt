@@ -23,15 +23,12 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -51,11 +48,9 @@ import com.example.pokedex.datos.repositorio.EstadisticaUi
 import com.example.pokedex.datos.repositorio.PokemonDetalleCompleto
 import com.example.pokedex.gui.compartido.EstadoGui
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetalleScreen(
     pokemonId: String,
-    onBack: () -> Unit,
     viewModel: DetalleViewModel = viewModel()
 ) {
     LaunchedEffect(pokemonId) {
@@ -66,76 +61,59 @@ fun DetalleScreen(
     val varianteSeleccionada = viewModel.varianteSeleccionada
     var mostrarDialogoVariantes by remember { mutableStateOf(false) }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text("Detalle del Pokémon")
-                },
-                navigationIcon = {
-                    TextButton(onClick = onBack) {
-                        Text("← Volver")
-                    }
+    Box(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        when (estado) {
+            is EstadoGui.Cargando -> {
+                Column(
+                    modifier = Modifier.align(Alignment.Center),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    CircularProgressIndicator()
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text("Cargando ficha del Pokémon...")
                 }
-            )
-        }
-    ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-        ) {
-            when (estado) {
-                is EstadoGui.Cargando -> {
-                    Column(
-                        modifier = Modifier.align(Alignment.Center),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        CircularProgressIndicator()
-                        Spacer(modifier = Modifier.height(12.dp))
-                        Text("Cargando ficha del Pokémon...")
-                    }
-                }
+            }
 
-                is EstadoGui.Error -> {
-                    Column(
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .padding(24.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Text(
-                            text = estado.mensaje,
-                            textAlign = TextAlign.Center,
-                            style = MaterialTheme.typography.bodyLarge
-                        )
-                        Spacer(modifier = Modifier.height(16.dp))
-                        Button(onClick = { viewModel.reintentar() }) {
-                            Text("Reintentar")
-                        }
-                    }
-                }
-
-                is EstadoGui.Exito -> {
-                    val pokemon = estado.datos
-
-                    ContenidoDetallePokemon(
-                        pokemon = pokemon,
-                        varianteActual = varianteSeleccionada,
-                        onAbrirVariantes = { mostrarDialogoVariantes = true }
+            is EstadoGui.Error -> {
+                Column(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = estado.mensaje,
+                        textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.bodyLarge
                     )
-
-                    if (mostrarDialogoVariantes) {
-                        DialogoVariantes(
-                            sprites = pokemon.sprites,
-                            varianteActual = varianteSeleccionada,
-                            onSeleccionar = { nuevaVariante ->
-                                viewModel.seleccionarVariante(nuevaVariante)
-                                mostrarDialogoVariantes = false
-                            },
-                            onDismiss = { mostrarDialogoVariantes = false }
-                        )
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Button(onClick = { viewModel.reintentar() }) {
+                        Text("Reintentar")
                     }
+                }
+            }
+
+            is EstadoGui.Exito -> {
+                val pokemon = estado.datos
+
+                ContenidoDetallePokemon(
+                    pokemon = pokemon,
+                    varianteActual = varianteSeleccionada,
+                    onAbrirVariantes = { mostrarDialogoVariantes = true }
+                )
+
+                if (mostrarDialogoVariantes) {
+                    DialogoVariantes(
+                        sprites = pokemon.sprites,
+                        varianteActual = varianteSeleccionada,
+                        onSeleccionar = { nuevaVariante ->
+                            viewModel.seleccionarVariante(nuevaVariante)
+                            mostrarDialogoVariantes = false
+                        },
+                        onDismiss = { mostrarDialogoVariantes = false }
+                    )
                 }
             }
         }

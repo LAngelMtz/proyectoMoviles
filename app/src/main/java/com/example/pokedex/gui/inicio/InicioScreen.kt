@@ -1,6 +1,5 @@
 /**
- * Presenta la Pokédex de Hoenn. Cada botón avisa al grafo de navegación
- * qué pantalla eligió el usuario.
+ * Presenta la Pokédex de Hoenn. El botón Explorar abre el catálogo.
  */
 package com.example.pokedex.gui.inicio
 
@@ -14,18 +13,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun InicioScreen(onExplorar: () -> Unit, onAcercaDe: () -> Unit) {
-    Scaffold { margen ->
-        Column(
-            modifier = Modifier.fillMaxSize().padding(margen)
-                .verticalScroll(rememberScrollState()).padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)
-        ) {
-            Text("Pokédex Hoenn", style = MaterialTheme.typography.headlineLarge,
-                color = MaterialTheme.colorScheme.primary)
-            Text("Explora los 135 Pokémon de tercera generación, de Treecko a Deoxys. Toca un Pokémon para conocer sus tipos y estadísticas.")
-            Button(onClick = onExplorar) { Text("Explorar Pokédex") }
-            OutlinedButton(onClick = onAcercaDe) { Text("Acerca de") }
-        }
+fun InicioScreen(onExplorar: () -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxSize()
+            .verticalScroll(rememberScrollState()).padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)
+    ) {
+        Text("Pokédex Hoenn", style = MaterialTheme.typography.headlineLarge,
+            color = MaterialTheme.colorScheme.primary)
+        Text("Explora los 135 Pokémon de tercera generación, de Treecko a Deoxys. Toca un Pokémon para conocer sus tipos y estadísticas.")
+        Button(onClick = onExplorar) { Text("Explorar Pokédex") }
+
     }
 }

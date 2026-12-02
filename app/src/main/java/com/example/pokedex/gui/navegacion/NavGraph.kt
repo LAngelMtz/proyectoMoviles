@@ -10,46 +10,51 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
 import androidx.navigation.navArgument
 import com.example.pokedex.gui.detalle.DetalleScreen
 import com.example.pokedex.gui.acerca.AcercaDeScreen
 
-@Composable
-fun NavGraph() {
-    val navController = rememberNavController()
+object Rutas {
+    const val Inicio = "inicio"
+    const val Catalogo = "catalogo"
+    const val Detalle = "detalle/{pokemonId}"
+    const val Acerca = "acerca_de"
+}
 
+@Composable
+fun NavGraph(navController: NavHostController, modifier: Modifier = Modifier) {
     NavHost(
         navController = navController,
-        startDestination = "inicio"
+        startDestination = Rutas.Inicio,
+        modifier = modifier
     ) {
-        composable("inicio") {
+        composable(Rutas.Inicio) {
             InicioScreen(
-                onExplorar = { navController.navigate("catalogo") },
-                onAcercaDe = { navController.navigate("acerca_de") }
+                onExplorar = { navController.navigate(Rutas.Catalogo) { launchSingleTop = true } }
             )
         }
 
-        composable("catalogo") {
+        composable(Rutas.Catalogo) {
             CatalogoScreen(
-                onVolver = { navController.popBackStack() },
                 onSeleccionar = { id -> navController.navigate("detalle/$id") }
             )
         }
 
         composable(
-            route = "detalle/{pokemonId}",
+            route = Rutas.Detalle,
             arguments = listOf(navArgument("pokemonId") {
                 type = NavType.StringType
                 defaultValue = "252"
             })
         ) { backStackEntry ->
             val pokemonId = backStackEntry.arguments?.getString("pokemonId") ?: "252"
-            DetalleScreen(pokemonId, onBack = { navController.popBackStack() })
+            DetalleScreen(pokemonId)
         }
 
-        composable("acerca_de") {
-            AcercaDeScreen(onBack = { navController.popBackStack() })
+        composable(Rutas.Acerca) {
+            AcercaDeScreen()
         }
     }
 }

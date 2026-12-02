@@ -1,14 +1,6 @@
 /**
- * **Responsable:** [COMPARTIDO - Paso 0]
- *
- * **Propósito:** Punto de entrada de la aplicación Android; aplica el tema `PokedexTheme` y monta
- * el grafo de navegación (`NavGraph`) que conecta todas las pantallas de la Pokédex.
- *
- * **Cómo usarlo (sin conflictos en Git):**
- * - Este archivo ya está listo y normalmente no necesita modificaciones durante el desarrollo.
- * - Cada integrante debe conectar sus pantallas dentro de `NavGraph.kt`, no aquí.
- * - Si se requiere algún ajuste global (por ejemplo, configuración de barras del sistema), coordinar
- *   previamente antes de editarlo.
+ * MainActivity abre la Pokédex. AppPrincipal comparte un NavController entre
+ * las dos barras y el grafo. La ruta actual indica el título y la pestaña activa.
  */
 package com.example.pokedex
 
@@ -16,14 +8,19 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.example.pokedex.gui.navegacion.BarraApp
+import com.example.pokedex.gui.navegacion.BottomBar
 import com.example.pokedex.gui.navegacion.NavGraph
+import com.example.pokedex.gui.navegacion.Rutas
 import com.example.pokedex.ui.theme.PokedexTheme
 
 class MainActivity : ComponentActivity() {
@@ -31,10 +28,53 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            PokedexTheme {
-                NavGraph()
-            }
+            PokedexTheme { AppPrincipal() }
         }
     }
 }
 
+@Composable
+fun AppPrincipal() {
+    val navController = rememberNavController()
+    val entrada by navController.currentBackStackEntryAsState()
+    val ruta = entrada?.destination?.route
+
+    val titulo = when (ruta) {
+        Rutas.Inicio -> "Inicio"
+        Rutas.Catalogo -> "Catálogo"
+        Rutas.Detalle -> "Detalle"
+        Rutas.Acerca -> "Acerca de"
+        else -> "Pokédex"
+    }
+    val mostrarVolver = navController.previousBackStackEntry != null
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        topBar = {
+            BarraApp(
+                titulo = titulo,
+                mostrarVolver = mostrarVolver,
+                onVolver = { navController.popBackStack() },
+                onAcerca = {
+                    navController.navigate(Rutas.Acerca) { launchSingleTop = true }
+                }
+            )
+        },
+        bottomBar = {
+            BottomBar(
+                ruta = ruta,
+                onVolverAlCatalogo = {
+                    if (ruta != Rutas.Catalogo && !navController.popBackStack(Rutas.Catalogo, false)) {
+                        navController.navigate(Rutas.Catalogo) {
+                            popUpTo(Rutas.Inicio)
+                            launchSingleTop = true
+                        }
+                    }
+                },
+                onIrAInicio = { navController.popBackStack(Rutas.Inicio, false) }
+            )
+        }
+    ) { innerPadding ->
+        NavGraph(navController, Modifier.padding(innerPadding).consumeWindowInsets(innerPadding))
+    }
+}
