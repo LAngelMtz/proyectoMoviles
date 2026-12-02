@@ -1,16 +1,17 @@
 /**
- * **Responsable:** [INTEGRANTE A - Flujo de entrada y Catálogo]
- *
- * **Propósito:** Interfaz de Retrofit que declara las peticiones HTTP para obtener el catálogo de
- * 3ra Generación desde PokéAPI; es el primer paso del flujo
- * `ApiService -> Repositorio -> ViewModel -> Pantalla`.
- *
- * **Qué va aquí:**
- * - Función `suspend` anotada con `@GET` para consultar el rango de Hoenn (`pokemon/?limit=135&offset=251`),
- *   por ejemplo `@GET("pokemon")` con `@Query("limit") limit: Int = 135` y `@Query("offset") offset: Int = 251`,
- *   retornando el DTO definido en `CatalogoDto.kt`.
+ * Describe la petición GET que Retrofit envía a PokéAPI. El límite indica
+ * cuántos Pokémon pedir y el desplazamiento cuántos saltar desde el principio.
  */
 package com.example.pokedex.datos.remoto
 
+import com.example.pokedex.datos.modelo.CatalogoDto
+import retrofit2.http.GET
+import retrofit2.http.Query
+
 interface CatalogoApiService {
+    @GET("pokemon/")
+    suspend fun listarPokemon(
+        @Query("limit") limite: Int,
+        @Query("offset") desplazamiento: Int
+    ): CatalogoDto
 }

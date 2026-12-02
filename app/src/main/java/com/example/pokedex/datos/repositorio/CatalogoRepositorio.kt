@@ -1,17 +1,17 @@
 /**
- * **Responsable:** [INTEGRANTE A - Flujo de entrada y Catálogo]
- *
- * **Propósito:** Intermediario entre `CatalogoApiService` y `CatalogoViewModel` en el flujo
- * `ApiService -> Repositorio -> ViewModel -> Pantalla`; obtiene y prepara la lista de los 135 Pokémon
- * de 3ra Generación (#252 Treecko a #386 Deoxys).
- *
- * **Qué va aquí:**
- * - Instancia del servicio creada con `PokeCliente.retrofit.create(CatalogoApiService::class.java)`.
- * - Funciones `suspend` para solicitar el rango `pokemon/?limit=135&offset=251`, transformar los DTOs
- *   a modelos listos para la interfaz y manejar errores de red.
- * - Caché simple en memoria de la lista ya cargada para evitar descargas repetidas al volver del detalle.
+ * Pide los nombres y las URL de los 135 Pokémon de tercera generación.
+ * Saltar los primeros 251 registros permite empezar en Treecko (#252).
  */
 package com.example.pokedex.datos.repositorio
 
+import com.example.pokedex.datos.modelo.PokemonItemDto
+import com.example.pokedex.datos.remoto.CatalogoApiService
+import com.example.pokedex.datos.remoto.PokeCliente
+
 object CatalogoRepositorio {
+    private val servicio = PokeCliente.retrofit.create(CatalogoApiService::class.java)
+
+    suspend fun obtenerCatalogo(): List<PokemonItemDto> {
+        return servicio.listarPokemon(limite = 135, desplazamiento = 251).results
+    }
 }
